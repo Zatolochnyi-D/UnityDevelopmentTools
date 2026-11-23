@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using UnityEngine;
 
 namespace DenZ.DevelopmentTools.Extensions
 {
@@ -41,10 +42,16 @@ namespace DenZ.DevelopmentTools.Extensions
                     yield return matrix[x, y];
         }
 
-        public static TState Fold<TItem, TState>(this IEnumerable<TItem> collection, TState initialState, Func<TItem, TState, TState> foldingFunc)
+        public static TState Fold<TItem, TState>(this IEnumerable<TItem> collection,
+                                                 TState initialState,
+                                                 Func<TItem, TState, TState> accumulationFunc)
         {
-            collection.ForEach(x => initialState = foldingFunc(x, initialState));
-            return initialState;
+            var accumulatedState = initialState;
+            foreach (var item in collection)
+            {
+                accumulatedState = accumulationFunc(item, accumulatedState);
+            }
+            return accumulatedState;
         }
     }
 }
