@@ -19,7 +19,7 @@ namespace DenZ.DevelopmentTools.Utilities
 
         public static T[,] Init<T>(int width, int height, Func<int, int, T> factory)
         {
-            var matrix = new T[height, width];
+            var matrix = new T[width, height];
             for (var y = 0; y < height; y++)
                 for (var x = 0; x < width; x++)
                     matrix[x, y] = factory(x, y);
