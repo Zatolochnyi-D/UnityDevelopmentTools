@@ -18,6 +18,12 @@ namespace DenZ.DevelopmentTools.Di
             return container.Bind<T>();
         }
 
+        public static ConcreteIdBinderGeneric<T> BindPlainTickable<T>(this DiContainer container) where T : ITickable
+        {
+            container.Bind<ITickable>().To<T>().FromResolve();
+            return container.Bind<T>();
+        }
+
         public static void BindMonoBehaviourService<T>(this DiContainer container) where T : Component
         {
             container.Bind<T>()
